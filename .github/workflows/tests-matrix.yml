@@ -1,0 +1,26 @@
+name: Test matrix
+on:
+  workflow_dispatch:
+    inputs:
+      should_fail:
+        description: "Fail the run on purpose"
+        default: "false"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        suite: [unit, integration, e2e]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run ${{ matrix.suite }} tests
+        run: |
+          for i in $(seq 1 30); do echo "[${{ matrix.suite }}] test case $i ... ok"; done
+          echo "report for ${{ matrix.suite }}" > report-${{ matrix.suite }}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-${{ matrix.suite }}-${{ github.run_number }}
+          path: report-${{ matrix.suite }}.txt
+      - name: Optional failure
+        if: ${{ inputs.should_fail == 'true' && matrix.suite == 'e2e' }}
+        run: exit 1

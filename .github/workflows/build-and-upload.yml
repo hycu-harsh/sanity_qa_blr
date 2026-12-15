@@ -1,0 +1,29 @@
+name: Build and upload artifacts
+on:
+  workflow_dispatch:
+    inputs:
+      should_fail:
+        description: "Fail the run on purpose"
+        default: "false"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          mkdir -p out
+          for i in $(seq 1 20); do echo "build line $i $(date)" | tee -a out/build.log; done
+          head -c 204800 /dev/urandom > out/payload.bin
+          find . -name '*.txt' | head -50 > out/manifest.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-output-${{ github.run_number }}
+          path: out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manifest-${{ github.run_number }}
+          path: out/manifest.txt
+      - name: Optional failure
+        if: ${{ inputs.should_fail == 'true' }}
+        run: exit 1
