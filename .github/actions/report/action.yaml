@@ -1,0 +1,15 @@
+name: Publish report
+description: Composite action (action.yaml extension) that writes a report file
+inputs:
+  title:
+    description: Report title
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        mkdir -p reports
+        echo "# ${{ inputs.title }}" > reports/report.md
+        date >> reports/report.md
+        cat reports/report.md

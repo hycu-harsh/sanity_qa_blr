@@ -1,0 +1,9 @@
+name: JS greet
+description: JavaScript action (node20, no dependencies)
+inputs:
+  name:
+    description: Name to greet
+    default: HYCU
+runs:
+  using: node20
+  main: index.js

@@ -1,0 +1,20 @@
+name: Use custom actions
+on:
+  workflow_dispatch:
+jobs:
+  custom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: setup
+        uses: ./.github/actions/setup-env
+        with:
+          level: debug
+      - uses: ./.github/actions/report
+        with:
+          title: Build ${{ steps.setup.outputs.build-id }}
+      - uses: ./.github/actions/docker-hello
+        with:
+          who: HYCU
+      - uses: ./.github/actions/js-greet
+      - uses: ./tools/ci/lint-check

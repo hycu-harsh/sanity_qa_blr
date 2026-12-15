@@ -1,0 +1,18 @@
+name: Setup environment
+description: Composite action that prepares a build environment
+inputs:
+  level:
+    description: Log level
+    default: info
+outputs:
+  build-id:
+    description: Generated build id
+    value: ${{ steps.id.outputs.build-id }}
+runs:
+  using: composite
+  steps:
+    - id: id
+      shell: bash
+      run: echo "build-id=$(date +%s)-$RANDOM" >> "$GITHUB_OUTPUT"
+    - shell: bash
+      run: echo "Environment ready (level=${{ inputs.level }})"

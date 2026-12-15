@@ -1,0 +1,7 @@
+name: Lint check
+description: Composite action stored outside .github (nested path)
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "Running lint check on $(git ls-files | wc -l) files"
